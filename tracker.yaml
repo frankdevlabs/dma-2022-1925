@@ -109,11 +109,11 @@ watchlist:
     T1-03:
       tier: T1
       kind: institutional
-      label: "Commission — latest news on the DMA"
-      url: "https://digital-markets-act.ec.europa.eu/latest-news_en"
+      label: "Commission — RSS of DMA news"
+      url: "https://digital-markets-act.ec.europa.eu/node/2/rss_en"
       affects: [docs/enforcement.md, docs/pipeline.md, extracts/enforcement/, STATUS.md, TIMELINE.md]
       notes: >-
-        HIGH PRIORITY. Newest items on the DMA site. Hits: designation or end of one, new proceedings, preliminary findings, specification decision, non-compliance decision, fine, closing of a case, consultation, report. Speeches, workshops and vacancies are not hits.
+        HIGH PRIORITY. The 30 newest items of the DMA site. Hits: designation or end of one, new proceedings, preliminary findings, specification decision, non-compliance decision, fine, closing of a case, consultation, report. Speeches, workshops and vacancies are not hits.
     T1-04:
       tier: T1
       kind: institutional
@@ -125,11 +125,11 @@ watchlist:
     T1-05:
       tier: T1
       kind: institutional
-      label: "Commission — consultations on the DMA"
-      url: "https://digital-markets-act.ec.europa.eu/consultations_en"
+      label: "Commission — RSS of DMA consultations"
+      url: "https://digital-markets-act.ec.europa.eu/node/44/rss_en"
       affects: [docs/pipeline.md, STATUS.md, TIMELINE.md]
       notes: >-
-        Consultations with their opening and closing dates. Known on 31 December 2026: all closed. Hits: a new consultation, an extended deadline.
+        Known on 31 December 2026: eight consultations, all closed. A new consultation is a hit; open its page for the opening and closing dates.
     T1-06:
       tier: T1
       kind: institutional
@@ -158,11 +158,11 @@ watchlist:
     T1-09:
       tier: T1
       kind: institutional
-      label: "EDPB — documents"
-      url: "https://www.edpb.europa.eu/documents/documents_en"
+      label: "EDPB — RSS of publications"
+      url: "https://www.edpb.europa.eu/feed/publications_en"
       affects: [docs/gdpr-interplay.md, extracts/edpb/, sources/README.md, STATUS.md, TIMELINE.md]
       notes: >-
-        HIGH PRIORITY. Newest documents. The final joint guidelines can get a new page address, so match on the title. Hits: guidance, opinions, letters or statements on the DMA, on "consent or pay" of large platforms, or on cooperation between regulators. Skip opinions on certification and binding corporate rules.
+        HIGH PRIORITY. The ten newest documents. The final joint guidelines can get a new page address, so match on the title. Hits: guidance, opinions, letters or statements on the DMA, on "consent or pay" of large platforms, or on cooperation between regulators. Skip opinions on certification and binding corporate rules.
     T1-10:
       tier: T1
       kind: institutional

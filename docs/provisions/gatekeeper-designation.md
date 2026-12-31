@@ -36,7 +36,7 @@ In force. The Council text of the digital omnibus uses gatekeeper status in the 
 
 ## Open questions
 
-- Will ChatGPT, Gemini or another AI assistant be designated as a virtual assistant?
+- Will ChatGPT, Gemini or another AI assistant be designated as a virtual assistant? ChatGPT was designated on 31 August 2026 under the Digital Services Act ([press release](https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1772)), not under the DMA.
 - Is a service that is built into another one a separate service? Meta says no for Messenger and appealed ([C-909/26 P](../../extracts/court/CJEU_pending-cases.md#c-909-26-p)).
 - Google Cloud was not designated. Microsoft criticised that, according to press reports; we found no statement of the Commission on it.
 
