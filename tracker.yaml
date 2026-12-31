@@ -1,0 +1,258 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows file 2020/0374 (COD) — the Digital Markets Act (DMA),
+# adopted as Regulation (EU) 2022/1925 — its application and its enforcement.
+# The daily routine's prompt (~/law-tracker/prompt-dma.md) mirrors the watchlist
+# below: change both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2020/0374 (COD)"                # interinstitutional file number + procedure type
+short_name: "Digital Markets Act"
+strand: "duties of the largest platforms (gatekeepers) — designation, consent for combining data, app stores and steering, self-preferencing, interoperability, data access and portability, defaults, cloud services, enforcement, and the relation with the GDPR"
+
+# The adopted act. The repo follows its application (post-adoption profile).
+adopted:
+  id: "Regulation (EU) 2022/1925"
+  date: "2022-09-14"                      # published OJ L 265, 12 October 2022
+  in_force: "2022-11-01"
+  applies: "2023-05-02"                   # duties apply six months after a designation (Article 3(10))
+  eli: "http://data.europa.eu/eli/reg/2022/1925/oj"
+
+proposal:
+  id: "COM(2020) 842"                     # Commission proposal id (without "final")
+  date: "2020-12-15"                      # ISO
+  swd: "SWD(2020) 363"                    # impact assessment
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020PC0842"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2020/0374(COD)"
+
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2020/0361 (COD)"
+    note: "Digital Services Act, Regulation (EU) 2022/2065 — tracked in the sibling repo dsa-2022-2065. News of the Commission often covers both: check which act the step is based on"
+  - file_id: "2025/0360 (COD)"
+    note: "Digital omnibus (data, privacy, cyber), COM(2025) 837 — tracked in the sibling repo digital-omnibus-2025-0360. In scope here ONLY for its rules on gatekeepers in the Data Act and for the repeal of the P2B Regulation"
+  - file_id: "2026/0286 (COD)"
+    note: "EU Kids Act, COM(2026) 681 — tracked in the sibling repo kids-act-2026-0286. In scope here ONLY for provisions that directly interact with DMA articles (Articles 3 and 20(5))"
+  - file_id: "2026/0356 (COD)"
+    note: "Digital Fairness Act, COM(2026) 1100 — tracked in the sibling repo digital-fairness-act-2026-0356. Same rule: ONLY provisions that directly interact with DMA articles (Article 4)"
+  - file_id: "2026/0138 (COD)"
+    note: "Cloud and AI Development Act, COM(2026) 502 — tracked in the sibling repo cada-2026-0138. A DMA designation of a cloud service is in scope here, the CADA itself is not"
+  - file_id: "Regulation (EU) 2023/2854"
+    note: "Data Act — not tracked here; Articles 5(3), 6(2) and 32 use the term gatekeeper"
+  - file_id: "Regulation (EU) 2019/1150"
+    note: "P2B Regulation — not tracked here, except its repeal in the digital omnibus"
+  - file_id: "Articles 101 and 102 TFEU"
+    note: "Competition cases against the same companies (for example Google Shopping, Android, AdTech, Apple music streaming) — not tracked here"
+
+legal_bases: ["Article 114 TFEU"]
+
+# The act itself and the act adopted under it.
+instruments:
+  - { name: "Digital Markets Act", celex: "2022/1925" }
+  - { name: "Implementing Regulation: notifications and proceedings", celex: "2023/814" }
+
+# The operative-text file set under extracts/. The adopted act is split by
+# subject: REG-2022-1925_<slice>.md in extracts/adopted/.
+extract_slices:
+  - general-provisions-art1-2             # Chapter I — subject matter, scope, definitions
+  - gatekeepers-art3-4                    # Chapter II — designation, review of the status
+  - obligations-art5-7                    # Chapter III — duties, messaging services
+  - compliance-art8-15                    # Chapter III — compliance, exemptions, takeovers, profiling
+  - market-investigations-art16-19        # Chapter IV — market investigations
+  - enforcement-art20-43                  # Chapter V — powers, fines, national authorities
+  - final-provisions-art44-54             # Chapter VI — courts, guidelines, review, application
+  - recitals                              # all 109 recitals
+  - annex                                 # how users are counted
+  - corrigenda                            # corrections published in the Official Journal
+
+# The negotiation is closed. Kept for the skills; the actors that matter now are
+# in STATUS.md "Where each institution stands".
+co_legislators:
+  council:
+    config: "closed — act signed 14 September 2022"
+  parliament:
+    committees_responsible: []             # closed — first reading 5 July 2022
+    committees_opinion: []
+
+advisory_bodies: ["EDPB", "EDPS", "High-Level Group for the Digital Markets Act", "Digital Markets Advisory Committee"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — every act based on, amending, correcting or consolidating the DMA"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20%3Fp%20WHERE%20%7B%20%3Ft%20owl%3AsameAs%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32022R1925%3E%20.%20VALUES%20%3Fp%20%7B%20cdm%3Aresource_legal_based_on_resource_legal%20cdm%3Aresource_legal_amends_resource_legal%20cdm%3Aresource_legal_proposes_to_amend_resource_legal%20cdm%3Aresource_legal_corrects_resource_legal%20cdm%3Aact_consolidated_consolidates_resource_legal%20%7D%20%3Fw%20%3Fp%20%3Ft%20%3B%20cdm%3Aresource_legal_id_celex%20%3Fc%20.%20OPTIONAL%20%7B%20%3Fw%20cdm%3Awork_date_document%20%3Fd%20%7D%20%7D%20ORDER%20BY%20DESC%28%3Fd%29"
+      affects: [extracts/enforcement/, extracts/implementation/, extracts/adopted/, docs/enforcement.md, docs/pipeline.md, docs/what-changed.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGHEST PRIORITY. SPARQL query on 32022R1925; returns a CSV with CELEX number, date and relation. Detection is per CELEX number: compare with seen_refs. Numbers of the form 5....DMA...... are the official summaries of Commission decisions: always a hit. Numbers of the form 5....IP.... are resolutions of Parliament: record them silently, unless the title names the DMA. A relation "proposes_to_amend" is always a hit.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — court cases, decisions and Commission documents that cite the DMA"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20%3Fti%20WHERE%20%7B%20%3Ft%20owl%3AsameAs%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32022R1925%3E%20.%20%3Fw%20%3Fp%20%3Ft%20%3B%20cdm%3Aresource_legal_id_celex%20%3Fc%20%3B%20cdm%3Awork_date_document%20%3Fd%20.%20FILTER%28REGEX%28STR%28%3Fc%29%2C%22%5E%286%7C5%5B0-9%5D%7B4%7D%28PC%7CXC%7CDC%7CDMA%29%29%22%29%20%26%26%20%3Fd%20%3E%20%222025-07-01%22%5E%5Exsd%3Adate%29%20OPTIONAL%20%7B%20%3Fe%20cdm%3Aexpression_belongs_to_work%20%3Fw%20%3B%20cdm%3Aexpression_uses_language%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fauthority%2Flanguage%2FENG%3E%20%3B%20cdm%3Aexpression_title%20%3Fti%20%7D%20%7D%20ORDER%20BY%20DESC%28%3Fd%29"
+      affects: [docs/enforcement.md, extracts/court/, extracts/enforcement/, extracts/proposals/, docs/fault-lines.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        SPARQL query; returns CELEX number, date and English title. Sector 6 (cases): a new case, judgment, order or appeal is a hit, also a question from a national court. Sector 5 (proposals, reports, notices): most only mention the DMA. Open the text and search for 2022/1925 in the articles; a hit only if an article changes, fills in or uses a DMA article.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "Commission — latest news on the DMA"
+      url: "https://digital-markets-act.ec.europa.eu/latest-news_en"
+      affects: [docs/enforcement.md, docs/pipeline.md, extracts/enforcement/, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. Newest items on the DMA site. Hits: designation or end of one, new proceedings, preliminary findings, specification decision, non-compliance decision, fine, closing of a case, consultation, report. Speeches, workshops and vacancies are not hits.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "Commission — gatekeepers and designated services"
+      url: "https://digital-markets-act.ec.europa.eu/gatekeepers-portal_en"
+      affects: [docs/provisions/gatekeeper-designation.md, docs/provisions/cloud-services.md, docs/summary.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The official list. Detection per pair gatekeeper / service. A new or removed service is a hit. On 31 December 2026 the page counted 23 services; our own count is 25, with AWS and Azure of 8 December 2026.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "Commission — consultations on the DMA"
+      url: "https://digital-markets-act.ec.europa.eu/consultations_en"
+      affects: [docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Consultations with their opening and closing dates. Known on 31 December 2026: all closed. Hits: a new consultation, an extended deadline.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "Commission — DMA legislation, guidelines and reports"
+      url: "https://digital-markets-act.ec.europa.eu/legislation_en"
+      affects: [docs/pipeline.md, extracts/implementation/, extracts/edpb/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Legal texts, templates and reports. The final joint guidelines on the DMA and the GDPR and a changed implementing regulation can show here.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "Commission — public register of DMA cases"
+      url: "https://digital-markets-act-cases.ec.europa.eu/"
+      affects: [docs/enforcement.md, extracts/enforcement/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Under maintenance until 4 January 2027 (HTTP 503). Case files, decisions and summaries of planned takeovers. If the page needs a browser, a failure is a source-health finding, never a hit.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "EDPB and Commission — joint guidelines on the DMA and the GDPR"
+      url: "https://www.edpb.europa.eu/documents/guideline/joint-guidelines-on-the-interplay-between-the-digital-markets-act-and-the_en"
+      document_id: GL-JOINT-2025
+      affects: [docs/gdpr-interplay.md, docs/pipeline.md, docs/provisions/personal-data-consent.md, extracts/edpb/, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. The draft of 9 October 2025. The final text was planned for the fourth quarter of 2026 and was not found on 31 December 2026. A final version, a new version or an annex is a hit.
+    T1-09:
+      tier: T1
+      kind: institutional
+      label: "EDPB — documents"
+      url: "https://www.edpb.europa.eu/documents/documents_en"
+      affects: [docs/gdpr-interplay.md, extracts/edpb/, sources/README.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. Newest documents. The final joint guidelines can get a new page address, so match on the title. Hits: guidance, opinions, letters or statements on the DMA, on "consent or pay" of large platforms, or on cooperation between regulators. Skip opinions on certification and binding corporate rules.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "EDPB — news"
+      url: "https://www.edpb.europa.eu/news_en"
+      affects: [docs/gdpr-interplay.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Use the items marked "EDPB News"; skip "National News" unless the item applies the DMA. Adoption after a plenary meeting shows here first.
+    T1-11:
+      tier: T1
+      kind: institutional
+      label: "EDPS — opinions"
+      url: "https://www.edps.europa.eu/our-work/search-publications/our-work-by-type/opinions_en"
+      affects: [docs/gdpr-interplay.md, extracts/edpb/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Newest opinions. A hit only if the opinion is on the DMA or on a proposal that touches a DMA article.
+    T1-12:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2025/0360(COD), digital omnibus"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)"
+      document_id: ST-14756-2026
+      affects: [docs/provisions/data-access-portability.md, docs/instruments/related-instruments.md, extracts/proposals/, docs/what-changed.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        ONLY when a new text (committee report, Council mandate, final act) changes a rule on gatekeepers in the Data Act, the repeal of the P2B Regulation, or the DMA. Other steps: record silently. The file has its own tracker, digital-omnibus-2025-0360.
+    T1-13:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2026/0286(COD), EU Kids Act"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0286(COD)"
+      document_id: COM-2026-681
+      affects: [docs/provisions/app-stores-steering.md, extracts/proposals/, docs/what-changed.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        ONLY when a new text changes one of the articles in extracts/proposals/COM-2026-681_kids-act.md or amends the DMA. Other steps: record silently. The file has its own tracker, kids-act-2026-0286.
+    T1-14:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2026/0356(COD), Digital Fairness Act"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0356(COD)"
+      document_id: COM-2026-1100
+      affects: [docs/instruments/related-instruments.md, extracts/proposals/, docs/what-changed.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        ONLY when a new text changes the article in extracts/proposals/COM-2026-1100_dfa.md or amends the DMA. Other steps: record silently. The file has its own tracker, digital-fairness-act-2026-0356.
+    T1-15:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — publications with 'digitalemarktenverordening'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22digitalemarktenverordening%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/netherlands.md, extracts/transposition-nl/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query: Staatsblad, Staatscourant and parliamentary papers. Many hits mention the DMA in passing; open the document before filing it. Hits: a change of the Uitvoeringswet, a letter of the minister on the DMA or the ACM, a government position on the review.
+    T1-16:
+      tier: T1
+      kind: institutional
+      label: "Basiswettenbestand — Uitvoeringswet digitalemarktenverordening (BWBR0050710)"
+      url: "https://zoekservice.overheid.nl/sru/Search?operation=searchRetrieve&version=1.2&x-connection=BWB&query=dcterms.identifier==BWBR0050710&maximumRecords=10"
+      document_id: STB-2025-15
+      affects: [docs/netherlands.md, docs/provisions/national-role.md, extracts/transposition-nl/, STATUS.md, TIMELINE.md]
+      notes: >-
+        XML list of versions. Detection per version start date. Known: 8 March 2025.
+    T1-17:
+      tier: T1
+      kind: institutional
+      label: "ACM — news"
+      url: "https://www.acm.nl/nl/nieuws"
+      affects: [docs/netherlands.md, docs/enforcement.md, docs/provisions/national-role.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        News list. Hits: an investigation or report of the ACM under the DMA, guidance, a complaint point, cooperation with the Commission. General competition cases are not hits.
+    T1-18:
+      tier: T1
+      kind: institutional
+      label: "Commission — planned acts and calls for evidence on the DMA (Have your say)"
+      url: "https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives?text=digital%20markets%20act&page=0&size=20&language=EN"
+      affects: [docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        JSON; list in initiativeResultDtoPage.content. Detection per initiative id plus stage plus feedbackEndDate. Keep only initiatives on the DMA. Known: 12418 the act itself, 13540 implementing regulation, 14831 review. Hits: a delegated act on cloud services (Article 12 or 49), a change of the implementing regulation, new templates.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "The Platform Law Blog — RSS"
+      url: "https://theplatformlaw.blog/feed/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md, docs/enforcement.md]
+      notes: >-
+        Analysis by competition lawyers, also of court cases. A lead, never a source for a legal claim: check it in the primary document.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "Eunews — search on the DMA"
+      url: "https://www.eunews.it/en/?s=digital+markets+act"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Press. A lead, never a source for a legal claim: check it in the primary document.

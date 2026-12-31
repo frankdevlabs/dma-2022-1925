@@ -1,0 +1,551 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (REG-…, DR-…, IR-…, GL-…, DEC-…, T-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+documents:
+  # --- Final acts ---
+  - id: REG-2022-1925
+    title: "Regulation (EU) 2022/1925 — Digital Markets Act"
+    body: Parliament and Council
+    date: 2022-09-14
+    limite: false
+    url: http://data.europa.eu/eli/reg/2022/1925/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1925
+    local: sources/adopted/REG-2022-1925_dma_2022-09-14.pdf
+    notes: >-
+      OJ L 265, 12 October 2022, p. 1. 54 articles, 109 recitals, 1 annex. In force 1 November 2022, applies from 2 May 2023. Three corrigenda; that of 10 January 2025 changes the English Article 13(8). Text per subject in extracts/adopted/.
+  - id: IR-2023-814
+    title: "Implementing Regulation (EU) 2023/814 — conduct of proceedings"
+    body: Commission
+    date: 2023-04-14
+    limite: false
+    url: http://data.europa.eu/eli/reg_impl/2023/814/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0814
+    local: sources/implementation/IR-2023-814_proceedings_2023-04-14.pdf
+  - id: REG-2019-1150
+    title: "Regulation (EU) 2019/1150 — Platform-to-Business Regulation"
+    body: Parliament and Council
+    date: 2019-06-20
+    limite: false
+    url: http://data.europa.eu/eli/reg/2019/1150/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1150
+    notes: >-
+      Stands beside the DMA. The digital omnibus (2025/0360) proposes to repeal it. Articles 2, 5, 7, 9 and 10 in extracts/prior-law/.
+  - id: REG-2016-679
+    title: "Regulation (EU) 2016/679 — GDPR"
+    body: Parliament and Council
+    date: 2016-04-27
+    limite: false
+    url: http://data.europa.eu/eli/reg/2016/679/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679
+    notes: >-
+      Articles 7 and 20 in extracts/prior-law/.
+  # --- Guidelines ---
+  - id: GL-JOINT-2025
+    title: "Joint guidelines on the interplay between the DMA and the GDPR — draft"
+    body: Commission and EDPB
+    date: 2025-10-09
+    limite: false
+    url: https://www.edpb.europa.eu/documents/guideline/joint-guidelines-on-the-interplay-between-the-digital-markets-act-and-the_en
+    local: sources/edpb-edps/GL-JOINT-2025_dma-gdpr_draft_2025-10-09.pdf
+    notes: >-
+      Draft. Consultation closed on 4 December 2025. A final version was not found on 31 December 2026.
+  # --- Commission decisions (summaries in the Official Journal) ---
+  - id: DMA.100203
+    title: "Specification decision, C(2025) 3000 — Apple, connected devices"
+    body: Commission
+    date: 2025-03-19
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/4646/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DMA100203
+    local: sources/enforcement/DEC-2025-03-19_apple-devices.pdf
+    notes: >-
+      Article 6(7). Challenged in T-354/25.
+  - id: DMA.100204
+    title: "Specification decision, C(2025) 3001 — Apple, process for requests"
+    body: Commission
+    date: 2025-03-19
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/5000/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DMA100204
+    local: sources/enforcement/DEC-2025-03-19_apple-process.pdf
+    notes: >-
+      Article 6(7). Challenged in T-359/25.
+  - id: DMA.100109
+    title: "Non-compliance decision, C(2025) 2090 — Apple, steering in the App Store"
+    body: Commission
+    date: 2025-04-23
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/3348/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DMA100109
+    local: sources/enforcement/DEC-2025-04-23_apple-steering.pdf
+    notes: >-
+      Article 5(4). Fine of EUR 500 million. Challenged in T-438/25.
+  - id: DMA.100185
+    title: "Closing decision, C(2025) 2562 — Apple, user choice"
+    body: Commission
+    date: 2025-04-23
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/3235/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DMA100185
+    local: sources/enforcement/DEC-2025-04-23_apple-user-choice.pdf
+    notes: >-
+      Article 6(3). Proceedings closed without a finding.
+  - id: DMA.100055
+    title: "Non-compliance decision, C(2025) 2091 — Meta, consent or pay"
+    body: Commission
+    date: 2025-04-23
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/3466/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DMA100055
+    local: sources/enforcement/DEC-2025-04-23_meta-consent-or-pay.pdf
+    notes: >-
+      Article 5(2). Fine of EUR 200 million. Challenged in T-435/25.
+  - id: DMA.100044
+    title: "Decision, C(2025) 2547 — Meta Marketplace no longer designated"
+    body: Commission
+    date: 2025-04-23
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/4223/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DMA100044
+    local: sources/enforcement/DEC-2025-04-23_meta-marketplace.pdf
+    notes: >-
+      Article 4(1).
+  - id: DMA.100014
+    title: "Decision, C(2026) 632 — Apple Ads and Apple Maps not designated"
+    body: Commission
+    date: 2026-02-05
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/2289/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DMA100014
+    local: sources/enforcement/DEC-2026-02-05_apple-ads-maps.pdf
+    notes: >-
+      Article 3(5). Also case DMA.100045.
+  - id: DMA.100220
+    title: "Specification decision, C(2026) 5094 — Google, Android and AI services"
+    body: Commission
+    date: 2026-07-16
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/5428/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DMA100220
+    local: sources/enforcement/DEC-2026-07-16_google-android-ai.pdf
+    notes: >-
+      Article 6(7). Challenged in T-639/26.
+  - id: DMA.100209
+    title: "Specification decision — Google, sharing of search data"
+    body: Commission
+    date: 2026-07-16
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/4443/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DMA100209
+    local: sources/enforcement/DEC-2026-07-16_google-search-data.pdf
+    notes: >-
+      Article 6(11). Challenged in T-638/26.
+  - id: DMA.100075
+    title: "Non-compliance decision, C(2026) 5346 — Google Play, steering"
+    body: Commission
+    date: 2026-07-23
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/5546/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DMA100075
+    local: sources/enforcement/DEC-2026-07-23_google-play-steering.pdf
+    notes: >-
+      Article 5(4). Fine of EUR 430 million. Challenged in T-666/26.
+  - id: DMA.100193
+    title: "Non-compliance decision, C(2026) 5358 — Google Search, self-preferencing"
+    body: Commission
+    date: 2026-07-23
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/4985/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DMA100193
+    local: sources/enforcement/DEC-2026-07-23_google-search.pdf
+    notes: >-
+      Article 6(5). Fine of EUR 460 million. Challenged in T-673/26.
+  # --- Commission press releases on steps without a published decision ---
+  - id: IP-23-4328
+    title: "First six gatekeepers designated"
+    body: Commission
+    date: 2023-09-06
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_23_4328
+    notes: >-
+      Decisions of 5 September 2023.
+  - id: IP-24-1689
+    title: "Proceedings opened against Alphabet, Apple and Meta"
+    body: Commission
+    date: 2024-03-25
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_24_1689
+  - id: IP-24-2363
+    title: "Apple's iPadOS designated"
+    body: Commission
+    date: 2024-04-29
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2363
+  - id: IP-24-2561
+    title: "Booking designated; market investigation into X"
+    body: Commission
+    date: 2024-05-13
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2561
+  - id: IP-24-3433
+    title: "Apple: preliminary findings and additional proceedings"
+    body: Commission
+    date: 2024-06-24
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_24_3433
+  - id: IP-24-3582
+    title: "Meta: preliminary findings on consent or pay"
+    body: Commission
+    date: 2024-07-01
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_24_3582
+  - id: IP-24-4761
+    title: "Apple: proceedings to specify interoperability"
+    body: Commission
+    date: 2024-09-19
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_24_4761
+  - id: IP-25-811
+    title: "Alphabet: preliminary findings"
+    body: Commission
+    date: 2025-03-19
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_811
+  - id: IP-25-1086
+    title: "Apple: user choice closed; preliminary findings on alternative apps"
+    body: Commission
+    date: 2025-04-23
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1086
+    notes: >-
+      Article 6(4): the only published source for these findings.
+  - id: IP-25-2675
+    title: "Google: proceedings on its policy for media publishers"
+    body: Commission
+    date: 2025-11-13
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2675
+  - id: IP-25-2717
+    title: "Three market investigations on cloud computing"
+    body: Commission
+    date: 2025-11-18
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2717
+  - id: IP-26-202
+    title: "Google: proceedings on interoperability and search data"
+    body: Commission
+    date: 2026-01-27
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_26_202
+  - id: IP-26-1444
+    title: "Preliminary position on AWS and Azure"
+    body: Commission
+    date: 2026-06-25
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1444
+  - id: IP-26-1634
+    title: "Google: decisions on Android and search data"
+    body: Commission
+    date: 2026-07-16
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1634
+  - id: IP-26-1670
+    title: "Google fined EUR 890 million"
+    body: Commission
+    date: 2026-07-23
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1670
+  - id: IP-26-2704
+    title: "AWS and Azure designated"
+    body: Commission
+    date: 2026-12-08
+    limite: false
+    url: https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704
+    notes: >-
+      The decisions were not published on 31 December 2026.
+  # --- Reports ---
+  - id: COM-2026-178
+    title: "COM(2026) 178 — report on the first review of the DMA"
+    body: Commission
+    date: 2026-04-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0178
+    local: sources/implementation/COM-2026-178_review-report_2026-04-28.pdf
+    notes: >-
+      Article 53. Main findings in extracts/implementation/.
+  - id: SWD-2026-123
+    title: "SWD(2026) 123 — staff working document with the review"
+    body: Commission
+    date: 2026-04-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026SC0123
+    local: sources/implementation/SWD-2026-123_review_2026-04-28.pdf
+  - id: COM-2026-247
+    title: "COM(2026) 247 — annual report over 2025"
+    body: Commission
+    date: 2026-05-21
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0247
+    local: sources/implementation/COM-2026-247_annual-report-2025_2026-05-21.pdf
+    notes: >-
+      Article 35.
+  # --- EU courts ---
+  - id: T-1077-23
+    title: "T-1077/23 — ByteDance v Commission, judgment"
+    body: General Court
+    date: 2024-07-17
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023TJ1077
+    notes: >-
+      Dismissed. Appeal C-627/24 P.
+  - id: T-1078-23
+    title: "T-1078/23 — Meta Platforms v Commission, judgment"
+    body: General Court
+    date: 2026-06-03
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023TJ1078
+    notes: >-
+      Designation of Marketplace annulled, rest dismissed. Appeal C-909/26 P.
+  - id: T-1079-23
+    title: "T-1079/23, T-1080/23 and T-214/24 — Apple v Commission, judgment"
+    body: General Court
+    date: 2026-07-08
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023TJ1079
+    notes: >-
+      Dismissed.
+  - id: T-357-24
+    title: "T-357/24 — Opera Norway v Commission, judgment"
+    body: General Court
+    date: 2026-09-02
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024TJ0357
+    notes: >-
+      Dismissed.
+  - id: T-433-24
+    title: "T-433/24 — Batchelor v Commission, judgment"
+    body: General Court
+    date: 2026-02-25
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024TJ0433
+    notes: >-
+      Access to documents on designations. Dismissed; the text was not read.
+  - id: C-627-24-P
+    title: "C-627/24 P — ByteDance v Commission, appeal"
+    body: EU courts
+    date: 2024-09-26
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2024/6639/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CN0627
+    notes: >-
+      Pending.
+  - id: C-909-26-P
+    title: "C-909/26 P — Meta Platforms v Commission, appeal"
+    body: EU courts
+    date: 2026-08-11
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/5061/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026CN0909
+    notes: >-
+      Pending.
+  - id: T-354-25
+    title: "T-354/25 — Apple v Commission, connected devices"
+    body: EU courts
+    date: 2025-05-30
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/5212/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0354
+    notes: >-
+      Pending.
+  - id: T-359-25
+    title: "T-359/25 — Apple v Commission, process for requests"
+    body: EU courts
+    date: 2025-05-30
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/5213/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0359
+    notes: >-
+      Pending.
+  - id: T-435-25
+    title: "T-435/25 — Meta Platforms v Commission, fine"
+    body: EU courts
+    date: 2025-07-04
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/5214/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0435
+    notes: >-
+      Pending.
+  - id: T-438-25
+    title: "T-438/25 — Apple v Commission, fine"
+    body: EU courts
+    date: 2025-07-07
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2025/5215/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025TN0438
+    notes: >-
+      Pending.
+  - id: T-638-26
+    title: "T-638/26 — Google v Commission, search data"
+    body: EU courts
+    date: 2026-09-28
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/5906/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0638
+    notes: >-
+      Pending.
+  - id: T-639-26
+    title: "T-639/26 — Google v Commission, Android and AI"
+    body: EU courts
+    date: 2026-09-28
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/5907/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0639
+    notes: >-
+      Pending.
+  - id: T-666-26
+    title: "T-666/26 — Google v Commission, Google Play"
+    body: EU courts
+    date: 2026-10-07
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/6241/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0666
+    notes: >-
+      Pending.
+  - id: T-673-26
+    title: "T-673/26 — Google v Commission, Google Search"
+    body: EU courts
+    date: 2026-10-07
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/6496/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026TN0673
+    notes: >-
+      Pending.
+  # --- Parliament ---
+  - id: P10-TA-2026-0160
+    title: "P10_TA(2026)0160 — resolution on the enforcement of the DMA"
+    body: Parliament
+    date: 2026-04-30
+    limite: false
+    url: http://data.europa.eu/eli/C/C/2026/5686/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026IP0160
+    local: sources/parliament/P10-TA-2026-0160_dma-enforcement_2026-04-30.pdf
+    notes: >-
+      2026/2596(RSP). Not binding.
+  # --- Proposals ---
+  - id: COM-2020-842
+    title: "COM(2020) 842 final — proposal for the DMA"
+    body: Commission
+    date: 2020-12-15
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020PC0842
+    notes: >-
+      File 2020/0374 (COD), closed.
+  - id: COM-2025-837
+    title: "COM(2025) 837 — digital omnibus (data, privacy, cyber)"
+    body: Commission
+    date: 2025-11-19
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0837
+    notes: >-
+      File 2025/0360 (COD). Only the clauses on gatekeepers and the P2B Regulation are followed here. Full texts in the digital omnibus tracker.
+  - id: ST-14756-2026
+    title: "ST 14756/26 — Council mandate on the digital omnibus"
+    body: Council
+    date: 2026-10-21
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf
+    notes: >-
+      File 2025/0360 (COD). Same scope.
+  - id: COM-2026-681
+    title: "COM(2026) 681 — EU Kids Act"
+    body: Commission
+    date: 2026-09-17
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0681
+    notes: >-
+      File 2026/0286 (COD). Only Articles 3 and 20(5).
+  - id: COM-2026-1100
+    title: "COM(2026) 1100 — Digital Fairness Act"
+    body: Commission
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1100
+    notes: >-
+      File 2026/0356 (COD). Only Article 4.
+  # --- The Netherlands ---
+  - id: STB-2025-15
+    title: "Uitvoeringswet digitalemarktenverordening, Stb. 2025, 15"
+    body: Netherlands
+    date: 2025-01-15
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stb-2025-15.html
+    notes: >-
+      Kamerstuk 36495. Text in extracts/transposition-nl/.
+  - id: STB-2025-54
+    title: "Decree on entry into force, Stb. 2025, 54"
+    body: Netherlands
+    date: 2025-02-13
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stb-2025-54.html
+    notes: >-
+      Issued on 7 March 2025; in force on 8 March 2025.
+  - id: STCRT-2025-17664
+    title: "ACM names its supervisors, Stcrt. 2025, 17664"
+    body: Netherlands
+    date: 2025-05-19
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stcrt-2025-17664.html
+  - id: KST-36800-XIII-13
+    title: "Budget papers: letter on the evaluation of the DMA planned"
+    body: Netherlands
+    date: 2026-01-12
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36800-XIII-13.html
+  - id: KST-36945-XIII-1
+    title: "Annual report of the ministry: input for the evaluation"
+    body: Netherlands
+    date: 2026-05-20
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36945-XIII-1.html
+  - id: KST-22112-4312
+    title: "Position on full enforcement of the DSA and the DMA"
+    body: Netherlands
+    date: 2026-04-15
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-4312.html
+  - id: KST-22112-4288
+    title: "Position on the digital omnibus: repeal of P2B goes too far"
+    body: Netherlands
+    date: 2026-03-09
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-4288.html
+  - id: KST-36890-Y
+    title: "ACM on the repeal of P2B"
+    body: Netherlands
+    date: 2026-05-18
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36890-Y.html
+  - id: KST-21501-33-1184
+    title: "Answer on AI training and Article 5(2)"
+    body: Netherlands
+    date: 2026-01-12
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-33-1184.html
